@@ -1,6 +1,7 @@
 
 const express = require("express");
 const cors = require("cors");
+const path = require("path");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -8,10 +9,15 @@ const PORT = process.env.PORT || 3000;
 app.use(cors());
 app.use(express.json());
 
+// Menampilkan halaman frontend
+app.use(express.static(__dirname));
+
+// Halaman utama
 app.get("/", (req, res) => {
-  res.send("Backend Website Pemweb1 berhasil berjalan!");
+  res.sendFile(path.join(__dirname, "index.html"));
 });
 
+// Mengecek backend
 app.get("/api/status", (req, res) => {
   res.json({
     status: "success",
@@ -20,5 +26,5 @@ app.get("/api/status", (req, res) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`Server berjalan di http://localhost:${PORT}`);
+  console.log(`Server berjalan di port ${PORT}`);
 });
